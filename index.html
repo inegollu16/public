@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atılgan Kereste | 1959'dan Beri</title>
+    <style>
+        /* Genel Ayarlar */
+        :root {
+            --primary-color: #5D4037; /* Koyu Ahşap */
+            --secondary-color: #D7CCC8; /* Açık Ahşap/Bej */
+            --accent-color: #FF7043; /* Dikkat çekici buton rengi */
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Header & Navigasyon */
+        header {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            display: block;
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        .mobile-call {
+            display: none; /* Mobilde görünür yapılacak */
+            background: var(--accent-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Hero Bölümü (Ana Görsel) */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--text-light);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #E64A19;
+        }
+
+        /* Hakkımızda Bölümü */
+        .section {
+            padding: 60px 0;
+        }
+
+        .about {
+            background: #f9f9f9;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        /* Hizmetler/Ürünler (Örnek) */
+        .services {
+            background: white;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .service-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* İletişim Bölümü */
+        .contact {
+            background: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .contact-item {
+            flex: 1;
+            min-width: 300px;
+            margin: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .contact-item h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .contact-item p {
+            margin-bottom: 10px;
+        }
+
+        .phone-large {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background: #3E2723;
+            color: #aaa;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Mobilde menüyü basitleştirdik */
+            }
+            .mobile-call {
+                display: block;
+            }
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            .contact-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Atılgan Kereste</h1>
+                <span>1959'dan beri güvenle...</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Ana Sayfa</a></li>
+                    <li><a href="#about">Hakkımızda</a></li>
+                    <li><a href="#services">Ürünler</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                </ul>
+                <a href="tel:+905324119494" class="mobile-call">📞 Hemen Ara</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h2>Ahşaba Hayat Veriyoruz</h2>
+            <p>Bursa İnegöl ve Nilüfer şubelerimizle hizmetinizdeyiz.</p>
+            <a href="#contact" class="btn">Bize Ulaşın</a>
+        </div>
+    </section>
+
+    <section id="about" class="section about">
+        <div class="container">
+            <h2 class="section-title">Hakkımızda</h2>
+            <p style="max-width: 800px; margin: auto; font-size: 1.1rem;">
+                1959 yılından bu yana, ahşap ve kereste sektöründe tecrübe ve kaliteyi bir araya getiriyoruz. 
+                Yarım asrı aşan deneyimimizle, inşaatlık keresteden mobilyalık ağaç ürünlerine kadar geniş bir yelpazede, 
+                müşterilerimize en doğru çözümleri sunuyoruz. Bursa'nın kalbinde, iki farklı noktada hizmetinizdeyiz.
+            </p>
+        </div>
+    </section>
+
+    <section id="services" class="section services">
+        <div class="container">
+            <h2 class="section-title">Hizmetlerimiz</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>İnşaatlık Kereste</h3>
+                    <p>Dayanıklı ve yüksek kaliteli inşaatlık kereste çeşitleri.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Mobilyalık Kereste</h3>
+                    <p>Mobilya imalatına uygun, fırınlanmış ve işlenmiş ağaçlar.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Özel Sipariş & Kesim</h3>
+                    <p>İhtiyacınıza uygun ölçülerde özel kesim ve hazırlık işlemleri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white; border-color: white;">İletişim & Şubeler</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h3>📍 İnegöl Şube (Merkez)</h3>
+                    <p>Mahmudiye Mah. No:94</p>
+                    <p>İnegöl / BURSA</p>
+                    <br>
+                    <p><strong>Telefon:</strong></p>
+                    <p class="phone-large"><a href="tel:+905324119494" style="color:inherit; text-decoration:none;">0532 411 9494</a></p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>📍 Nilüfer Şube</h3>
+                    <p>Beşevler Sanayi Sitesi</p>
+                    <p>78. Blok</p>
+                    <p>Nilüfer / BURSA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="justify-content: center;">
+            <p>&copy; 2025 Atılgan Kereste. Tüm Hakları Saklıdır. | 1959'dan beri.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
